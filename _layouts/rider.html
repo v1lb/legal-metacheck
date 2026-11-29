@@ -1,0 +1,55 @@
+<!doctype html>
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign doc = page.name | remove: '.md' -%}
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.title }} · Rider Netto</title>
+<meta name="description" content="{% if lang == 'ru' %}Rider Netto — сколько курьер зарабатывает на самом деле. Помощь и политика конфиденциальности.{% else %}Rider Netto — what a delivery rider really earns. Help and privacy policy.{% endif %}">
+<meta name="theme-color" content="#14171A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F6F4" media="(prefers-color-scheme: light)">
+<style>
+/* Отдельный простой стиль для Rider Netto. Шрифты системные: сторонние сервисы не вызываются. */
+:root{--bg:#F5F6F4;--sheet:#FFFFFF;--ink:#15181B;--muted:#5C646B;--rule:#DCE0E3;--accent:#0E7C66}
+@media (prefers-color-scheme: dark){:root{--bg:#14171A;--sheet:#1C2024;--ink:#E8ECEF;--muted:#9AA3AB;--rule:#2C3237;--accent:#4CC7A6}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--rule);background:var(--sheet)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);text-decoration:none}
+.brand span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:12px;font-size:15px}
+nav a.on{color:var(--ink);font-weight:600}
+nav a.lang{border:1px solid var(--rule);border-radius:6px;padding:2px 8px}
+main{padding:24px 0 48px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 16px}
+h2{font-size:20px;margin:32px 0 8px}
+a{color:var(--accent)}
+details{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{font-weight:600;cursor:pointer}
+details p,details ul{margin:10px 0 2px}
+.note{color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--rule);color:var(--muted);font-size:14px;padding:16px 0 32px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="faq.html">Rider <span>Netto</span></a>
+<nav>
+{%- if lang == 'ru' %}
+<a href="faq.html"{% if doc == 'faq' %} class="on"{% endif %}>Вопросы</a><a href="tips.html"{% if doc == 'tips' %} class="on"{% endif %}>Советы</a><a href="privacy.html"{% if doc == 'privacy' %} class="on"{% endif %}>Приватность</a><a class="lang" href="../en/{{ doc }}.html" hreflang="en">English</a>
+{%- else %}
+<a href="faq.html"{% if doc == 'faq' %} class="on"{% endif %}>FAQ</a><a href="tips.html"{% if doc == 'tips' %} class="on"{% endif %}>Tips</a><a href="privacy.html"{% if doc == 'privacy' %} class="on"{% endif %}>Privacy</a><a class="lang" href="../ru/{{ doc }}.html" hreflang="ru">Русский</a>
+{%- endif %}
+</nav>
+</div></header>
+<main><div class="wrap">
+{{ content }}
+</div></main>
+<footer><div class="wrap">© 2026 Puwer Studio · <a href="mailto:werk9886@gmail.com">werk9886@gmail.com</a></div></footer>
+</body>
+</html>
